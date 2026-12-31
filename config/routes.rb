@@ -14,11 +14,11 @@ Rails.application.routes.draw do
 
   #==================7-RESTful routes under CRUD=====================
   # Root or, Index
-  get "/users",         to: "users#index"
+  # get "/users",          to: "users#index"
 
   # C - Create
-  get "/users/new",     to: "users#new"
-  post "/users",        to: "users#create"
+  # get "/users/new",      to: "users#new"
+  # post "/users",         to: "users#create"
 
   # R - Read
   # get  "/users/:id",     to: "users#show"
@@ -33,4 +33,5 @@ Rails.application.routes.draw do
 
   ## Above 7-RESTful declarations can be written in one-line with "resources"
   # resources :users
+  resources :users, only: [ :new, :create, :edit, :update ]
 end

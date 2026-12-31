@@ -1,0 +1,30 @@
+<%= form_with model: user do |form| %>
+  <div>
+    <%= form.label      :username %>
+    <%= form.text_field :username %>
+
+    <% user.errors[:username].each do |message| %>
+      <p><%= message %></p>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label       :email %>
+    <%= form.email_field :email %>
+
+    <% user.errors[:email].each do |message| %>
+      <p><%= message %></p>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label          :password %>
+    <%= form.password_field :password %>
+
+    <% user.errors[:password].each do |message| %>
+      <p><%= message %></p>
+    <% end %>
+  </div>
+
+  <%= form.submit %>
+<% end %>
