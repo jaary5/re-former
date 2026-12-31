@@ -10,5 +10,27 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  # root "users#index"
+
+  #==================7-RESTful routes under CRUD=====================
+  # Root or, Index
+  get "/users",         to: "users#index"
+
+  # C - Create
+  get "/users/new",     to: "users#new"
+  post "/users",        to: "users#create"
+
+  # R - Read
+  # get  "/users/:id",     to: "users#show"
+
+  # U - Update
+  # get "/users/:id/edit", to: "users#edit"
+  # put "/users/:id",      to: "users#update"
+
+  # D - Delete/destroy
+  # delete "/users/:id",   to: "users#destroy"
+  #==================================================================
+
+  ## Above 7-RESTful declarations can be written in one-line with "resources"
+  # resources :users
 end
